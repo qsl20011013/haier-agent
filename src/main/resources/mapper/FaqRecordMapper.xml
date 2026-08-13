@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haier.voice.mbg.mapper.FaqRecordMapper">
+  <resultMap id="BaseResultMap" type="com.haier.voice.mbg.model.FaqRecord">
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="sn" jdbcType="VARCHAR" property="sn" />
+    <result column="user_query" jdbcType="VARCHAR" property="userQuery" />
+    <result column="response" jdbcType="VARCHAR" property="response" />
+    <result column="use_time" jdbcType="INTEGER" property="useTime" />
+    <result column="user_id" jdbcType="VARCHAR" property="userId" />
+    <result column="type_id" jdbcType="VARCHAR" property="typeId" />
+    <result column="device_id" jdbcType="VARCHAR" property="deviceId" />
+    <result column="req_from" jdbcType="INTEGER" property="reqFrom" />
+    <result column="result" jdbcType="BIT" property="result" />
+    <result column="llm_response" jdbcType="VARCHAR" property="llmResponse" />
+    <result column="date" jdbcType="TIMESTAMP" property="date" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    id, sn, user_query, response, use_time, user_id, type_id, device_id, req_from, result, 
+    llm_response, date
+  </sql>
+  <select id="selectByExample" parameterType="com.haier.voice.mbg.model.FaqRecordExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from faq_record
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from faq_record
+    where id = #{id,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from faq_record
+    where id = #{id,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.haier.voice.mbg.model.FaqRecordExample">
+    delete from faq_record
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.haier.voice.mbg.model.FaqRecord">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into faq_record (sn, user_query, response, 
+      use_time, user_id, type_id, 
+      device_id, req_from, result, 
+      llm_response, date)
+    values (#{sn,jdbcType=VARCHAR}, #{userQuery,jdbcType=VARCHAR}, #{response,jdbcType=VARCHAR}, 
+      #{useTime,jdbcType=INTEGER}, #{userId,jdbcType=VARCHAR}, #{typeId,jdbcType=VARCHAR}, 
+      #{deviceId,jdbcType=VARCHAR}, #{reqFrom,jdbcType=INTEGER}, #{result,jdbcType=BIT}, 
+      #{llmResponse,jdbcType=VARCHAR}, #{date,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.haier.voice.mbg.model.FaqRecord">
+    <selectKey keyProperty="id" order="AFTER" resultType="java.lang.Integer">
+      SELECT LAST_INSERT_ID()
+    </selectKey>
+    insert into faq_record
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sn != null">
+        sn,
+      </if>
+      <if test="userQuery != null">
+        user_query,
+      </if>
+      <if test="response != null">
+        response,
+      </if>
+      <if test="useTime != null">
+        use_time,
+      </if>
+      <if test="userId != null">
+        user_id,
+      </if>
+      <if test="typeId != null">
+        type_id,
+      </if>
+      <if test="deviceId != null">
+        device_id,
+      </if>
+      <if test="reqFrom != null">
+        req_from,
+      </if>
+      <if test="result != null">
+        result,
+      </if>
+      <if test="llmResponse != null">
+        llm_response,
+      </if>
+      <if test="date != null">
+        date,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sn != null">
+        #{sn,jdbcType=VARCHAR},
+      </if>
+      <if test="userQuery != null">
+        #{userQuery,jdbcType=VARCHAR},
+      </if>
+      <if test="response != null">
+        #{response,jdbcType=VARCHAR},
+      </if>
+      <if test="useTime != null">
+        #{useTime,jdbcType=INTEGER},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=VARCHAR},
+      </if>
+      <if test="typeId != null">
+        #{typeId,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceId != null">
+        #{deviceId,jdbcType=VARCHAR},
+      </if>
+      <if test="reqFrom != null">
+        #{reqFrom,jdbcType=INTEGER},
+      </if>
+      <if test="result != null">
+        #{result,jdbcType=BIT},
+      </if>
+      <if test="llmResponse != null">
+        #{llmResponse,jdbcType=VARCHAR},
+      </if>
+      <if test="date != null">
+        #{date,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.haier.voice.mbg.model.FaqRecordExample" resultType="java.lang.Long">
+    select count(*) from faq_record
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update faq_record
+    <set>
+      <if test="record.id != null">
+        id = #{record.id,jdbcType=INTEGER},
+      </if>
+      <if test="record.sn != null">
+        sn = #{record.sn,jdbcType=VARCHAR},
+      </if>
+      <if test="record.userQuery != null">
+        user_query = #{record.userQuery,jdbcType=VARCHAR},
+      </if>
+      <if test="record.response != null">
+        response = #{record.response,jdbcType=VARCHAR},
+      </if>
+      <if test="record.useTime != null">
+        use_time = #{record.useTime,jdbcType=INTEGER},
+      </if>
+      <if test="record.userId != null">
+        user_id = #{record.userId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.typeId != null">
+        type_id = #{record.typeId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.deviceId != null">
+        device_id = #{record.deviceId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.reqFrom != null">
+        req_from = #{record.reqFrom,jdbcType=INTEGER},
+      </if>
+      <if test="record.result != null">
+        result = #{record.result,jdbcType=BIT},
+      </if>
+      <if test="record.llmResponse != null">
+        llm_response = #{record.llmResponse,jdbcType=VARCHAR},
+      </if>
+      <if test="record.date != null">
+        date = #{record.date,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update faq_record
+    set id = #{record.id,jdbcType=INTEGER},
+      sn = #{record.sn,jdbcType=VARCHAR},
+      user_query = #{record.userQuery,jdbcType=VARCHAR},
+      response = #{record.response,jdbcType=VARCHAR},
+      use_time = #{record.useTime,jdbcType=INTEGER},
+      user_id = #{record.userId,jdbcType=VARCHAR},
+      type_id = #{record.typeId,jdbcType=VARCHAR},
+      device_id = #{record.deviceId,jdbcType=VARCHAR},
+      req_from = #{record.reqFrom,jdbcType=INTEGER},
+      result = #{record.result,jdbcType=BIT},
+      llm_response = #{record.llmResponse,jdbcType=VARCHAR},
+      date = #{record.date,jdbcType=TIMESTAMP}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.haier.voice.mbg.model.FaqRecord">
+    update faq_record
+    <set>
+      <if test="sn != null">
+        sn = #{sn,jdbcType=VARCHAR},
+      </if>
+      <if test="userQuery != null">
+        user_query = #{userQuery,jdbcType=VARCHAR},
+      </if>
+      <if test="response != null">
+        response = #{response,jdbcType=VARCHAR},
+      </if>
+      <if test="useTime != null">
+        use_time = #{useTime,jdbcType=INTEGER},
+      </if>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=VARCHAR},
+      </if>
+      <if test="typeId != null">
+        type_id = #{typeId,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceId != null">
+        device_id = #{deviceId,jdbcType=VARCHAR},
+      </if>
+      <if test="reqFrom != null">
+        req_from = #{reqFrom,jdbcType=INTEGER},
+      </if>
+      <if test="result != null">
+        result = #{result,jdbcType=BIT},
+      </if>
+      <if test="llmResponse != null">
+        llm_response = #{llmResponse,jdbcType=VARCHAR},
+      </if>
+      <if test="date != null">
+        date = #{date,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.haier.voice.mbg.model.FaqRecord">
+    update faq_record
+    set sn = #{sn,jdbcType=VARCHAR},
+      user_query = #{userQuery,jdbcType=VARCHAR},
+      response = #{response,jdbcType=VARCHAR},
+      use_time = #{useTime,jdbcType=INTEGER},
+      user_id = #{userId,jdbcType=VARCHAR},
+      type_id = #{typeId,jdbcType=VARCHAR},
+      device_id = #{deviceId,jdbcType=VARCHAR},
+      req_from = #{reqFrom,jdbcType=INTEGER},
+      result = #{result,jdbcType=BIT},
+      llm_response = #{llmResponse,jdbcType=VARCHAR},
+      date = #{date,jdbcType=TIMESTAMP}
+    where id = #{id,jdbcType=INTEGER}
+  </update>
+</mapper>
